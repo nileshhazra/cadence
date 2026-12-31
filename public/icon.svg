@@ -1,34 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" fill="#ffffff" />
-  <circle cx="256" cy="256" r="144" fill="none" stroke="#f1f3f4" stroke-width="52" />
-  <!-- 4-color Google-inspired rounded cadence ring -->
-  <path
-    d="M256 112 A144 144 0 0 1 400 256"
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f9fafc" />
+    </linearGradient>
+    <linearGradient id="coralArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff7282" />
+      <stop offset="100%" stop-color="#ff2250" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)" />
+  <circle cx="340" cy="172" r="74" fill="none" stroke="#eaecef" stroke-width="37" />
+  <circle
+    cx="340"
+    cy="172"
+    r="74"
     fill="none"
-    stroke="#ea4335"
-    stroke-width="52"
+    stroke="url(#coralArc)"
+    stroke-width="37"
     stroke-linecap="round"
+    stroke-dasharray="355 465"
+    transform="rotate(-90 340 172)"
   />
-  <path
-    d="M400 256 A144 144 0 0 1 256 400"
-    fill="none"
-    stroke="#34a853"
-    stroke-width="52"
-    stroke-linecap="round"
-  />
-  <path
-    d="M256 400 A144 144 0 0 1 112 256"
-    fill="none"
-    stroke="#fbbc04"
-    stroke-width="52"
-    stroke-linecap="round"
-  />
-  <path
-    d="M112 256 A144 144 0 0 1 256 112"
-    fill="none"
-    stroke="#4285f4"
-    stroke-width="52"
-    stroke-linecap="round"
-  />
-  <circle cx="256" cy="256" r="40" fill="#4285f4" />
 </svg>

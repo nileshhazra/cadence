@@ -29,6 +29,7 @@ export const QuickExpenseSheet: React.FC<QuickExpenseSheetProps> = ({
   const [note, setNote] = useState('');
   const [mode, setMode] = useState<PaymentMode>('upi');
   const [category, setCategory] = useState<ExpenseCategory>('Food');
+  const [keyboardOffset, setKeyboardOffset] = useState(0);
 
   // Close on Escape
   useEffect(() => {
@@ -39,6 +40,27 @@ export const QuickExpenseSheet: React.FC<QuickExpenseSheetProps> = ({
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
+
+  // Lift bottom sheet cleanly above iOS keyboard + native accessory bar so Save is never covered
+  useEffect(() => {
+    if (!open) {
+      setKeyboardOffset(0);
+      return;
+    }
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const update = () => {
+      const offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      setKeyboardOffset(offset);
+    };
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+    };
+  }, [open]);
 
   if (!open) return null;
 
@@ -77,8 +99,14 @@ export const QuickExpenseSheet: React.FC<QuickExpenseSheetProps> = ({
 
       {/* Bottom Sheet */}
       <div
-        className="m3-sheet relative z-10 w-full max-w-[480px] rounded-t-[28px] border-t border-[var(--border-subtle)] bg-[var(--surface-card)] px-5 pt-3 shadow-2xl"
-        style={{ paddingBottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 14px)' }}
+        className="m3-sheet relative z-10 max-h-[90dvh] w-full max-w-[480px] overflow-y-auto rounded-t-[28px] border-t border-[var(--border-subtle)] bg-[var(--surface-card)] px-5 pt-3 shadow-2xl transition-[margin-bottom] duration-200"
+        style={{
+          marginBottom: keyboardOffset,
+          paddingBottom:
+            keyboardOffset > 0
+              ? '16px'
+              : 'calc(max(env(safe-area-inset-bottom), 14px) + 14px)',
+        }}
       >
         {/* Drag handle */}
         <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-[var(--border-strong)]" />
@@ -116,8 +144,8 @@ export const QuickExpenseSheet: React.FC<QuickExpenseSheetProps> = ({
                 value={amountStr}
                 onChange={(e) => setAmountStr(e.target.value)}
                 placeholder="0"
+                enterKeyHint="next"
                 className="paper-input tabular w-full rounded-xl py-3 pr-3 pl-9 text-[18px] font-medium"
-                autoFocus
                 required
               />
             </div>
@@ -126,6 +154,7 @@ export const QuickExpenseSheet: React.FC<QuickExpenseSheetProps> = ({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="What for?"
+              enterKeyHint="done"
               className="paper-input flex-[1.35] rounded-xl px-3.5 py-3 text-[14.5px]"
             />
           </div>

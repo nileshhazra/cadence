@@ -130,16 +130,16 @@ export const TodayTab: React.FC<TodayTabProps> = ({
 
   return (
     <div className="animate-view relative space-y-6">
-      {/* Softly blended classical masterpiece fading into the top header */}
+      {/* Softly blended classical masterpiece fading into the top Dynamic Island & canvas */}
       <div
-        className="pointer-events-none absolute -top-6 -right-4 -left-4 z-0 h-[310px] overflow-hidden"
+        className="art-banner-wrap pointer-events-none absolute -right-4 -left-4 z-0 overflow-hidden"
         aria-hidden="true"
       >
         <img
           key={activeArt.id}
           src={activeArt.src}
           alt=""
-          className="art-banner-img art-reveal h-full w-full object-cover object-center"
+          className="art-banner-img art-reveal h-full w-full object-cover object-top"
         />
       </div>
 

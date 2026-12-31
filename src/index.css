@@ -1,0 +1,648 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Google Sans Flex", "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Google Sans Flex", "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* =========================================================
+   Google Material 3 Expressive — Light (Default)
+   Official Google Blue/Red/Yellow/Green + Tonal Surfaces
+   ========================================================= */
+:root,
+html.light {
+  color-scheme: light;
+
+  --bg-base: #f8f9fa;
+  --bg-text: #202124;
+  --bg-text-secondary: #444746;
+  --bg-text-muted: #5f6368;
+
+  --surface-card: #ffffff;
+  --surface-elevated: #f8fafd;
+  --surface-subtle: #f1f3f4;
+  --surface-hover: #e8eaed;
+  --surface-nav: #f3f6fc;
+  --surface-nav-pill: #c2e7ff;
+  --surface-nav-active-ink: #001d35;
+  --surface-input: #f1f3f4;
+  --surface-seg: #eef2f6;
+  --surface-seg-active: #c2e7ff;
+  --surface-seg-active-text: #001d35;
+
+  --border-subtle: #dadce0;
+  --border-strong: #bdc1c6;
+  --border-focus: #1a73e8;
+
+  --btn-primary-bg: #1a73e8;
+  --btn-primary-text: #ffffff;
+
+  /* Official Google 4-color semantic system */
+  --accent-primary: #1a73e8;
+  --accent-blue-bg: #e8f0fe;
+  --accent-blue-border: #aecbfa;
+  --accent-blue-text: #174ea6;
+
+  --accent-success: #1e8e3e;
+  --accent-success-bg: #e6f4ea;
+  --accent-success-border: #a8dab5;
+  --accent-success-text: #137333;
+
+  --accent-warn: #f9ab00;
+  --accent-warn-bg: #fef7e0;
+  --accent-warn-border: #fdd663;
+  --accent-warn-text: #b06000;
+
+  --accent-danger: #d93025;
+  --accent-danger-bg: #fce8e6;
+  --accent-danger-border: #f6aea9;
+  --accent-danger-text: #a50e0e;
+
+  --ring-track: #e8eaed;
+  --card-shadow: 0 1px 2px rgba(60, 64, 67, 0.08), 0 1px 3px 1px rgba(60, 64, 67, 0.04);
+
+  /* Official Material 3 Motion Curves */
+  --m3-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* =========================================================
+   Google Material 3 Expressive — True OLED Black Dark Mode
+   Pitch black #000000 canvas for maximum OLED battery savings
+   ========================================================= */
+html.dark {
+  color-scheme: dark;
+
+  --bg-base: #000000;
+  --bg-text: #f1f3f4;
+  --bg-text-secondary: #c4c7c5;
+  --bg-text-muted: #8e918f;
+
+  --surface-card: #0a0a0a;
+  --surface-elevated: #121212;
+  --surface-subtle: #141414;
+  --surface-hover: #1e1e1e;
+  --surface-nav: #000000;
+  --surface-nav-pill: #004a77;
+  --surface-nav-active-ink: #c2e7ff;
+  --surface-input: #121212;
+  --surface-seg: #121212;
+  --surface-seg-active: #004a77;
+  --surface-seg-active-text: #c2e7ff;
+
+  --border-subtle: #222222;
+  --border-strong: #3c4043;
+  --border-focus: #8ab4f8;
+
+  --btn-primary-bg: #8ab4f8;
+  --btn-primary-text: #062e6f;
+
+  --accent-primary: #8ab4f8;
+  --accent-blue-bg: rgba(138, 180, 248, 0.14);
+  --accent-blue-border: rgba(138, 180, 248, 0.36);
+  --accent-blue-text: #aecbfa;
+
+  --accent-success: #81c995;
+  --accent-success-bg: rgba(129, 201, 149, 0.14);
+  --accent-success-border: rgba(129, 201, 149, 0.36);
+  --accent-success-text: #a8dab5;
+
+  --accent-warn: #fdd663;
+  --accent-warn-bg: rgba(253, 214, 99, 0.14);
+  --accent-warn-border: rgba(253, 214, 99, 0.38);
+  --accent-warn-text: #fde293;
+
+  --accent-danger: #f28b82;
+  --accent-danger-bg: rgba(242, 139, 130, 0.14);
+  --accent-danger-border: rgba(242, 139, 130, 0.38);
+  --accent-danger-text: #f6aea9;
+
+  --ring-track: #1f1f1f;
+  --card-shadow: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: "Google Sans Flex", "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--bg-text);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+#root {
+  min-height: 100dvh;
+  position: relative;
+  background-color: var(--bg-base);
+}
+
+/* Official Google Webpage Type Scale */
+.large-title {
+  font-family: "Google Sans Flex", "Google Sans", "Roboto", sans-serif;
+  font-size: clamp(2rem, 5.8vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--bg-text);
+}
+
+.journal-date {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--bg-text-muted);
+  letter-spacing: 0;
+}
+
+.section-title {
+  font-family: "Google Sans Flex", "Google Sans", "Roboto", sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--bg-text);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bg-text-muted);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material 3 Outlined / Tonal Card Surfaces */
+.paper-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: background-color 220ms var(--m3-standard), border-color 220ms var(--m3-standard),
+    box-shadow 220ms var(--m3-standard), transform 220ms var(--m3-emphasized);
+}
+
+.paper-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid transparent;
+}
+
+.paper-sos {
+  background-color: var(--accent-danger-bg);
+  border: 1px solid var(--accent-danger-border);
+}
+
+.paper-input {
+  background-color: var(--surface-input);
+  border: 1px solid transparent;
+  color: var(--bg-text);
+  transition: border-color 180ms var(--m3-standard), background-color 180ms var(--m3-standard),
+    box-shadow 180ms var(--m3-standard);
+}
+
+.paper-input::placeholder {
+  color: var(--bg-text-muted);
+}
+
+.paper-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  background-color: var(--surface-card);
+  box-shadow: 0 0 0 2px var(--accent-blue-bg);
+}
+
+.paper-btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-weight: 500;
+  transition: box-shadow 200ms var(--m3-standard), filter 160ms var(--m3-standard),
+    transform 180ms var(--m3-emphasized);
+}
+
+.paper-btn-primary:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 1px 3px 1px rgba(26, 115, 232, 0.22);
+}
+
+.paper-btn-secondary {
+  background-color: var(--surface-subtle);
+  color: var(--bg-text);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+  transition: background-color 180ms var(--m3-standard), transform 180ms var(--m3-emphasized);
+}
+
+.paper-btn-secondary:hover {
+  background-color: var(--surface-hover);
+}
+
+.spring-tap {
+  transition: transform 200ms var(--m3-emphasized), background-color 180ms var(--m3-standard),
+    border-color 180ms var(--m3-standard), opacity 180ms var(--m3-standard);
+}
+
+.spring-tap:active {
+  transform: scale(0.97);
+}
+
+.ledger-rule {
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Material 3 Bottom Navigation Bar */
+.paper-tab-bar {
+  background-color: var(--surface-nav);
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* =========================================================
+   Consistent Material 3 Expressive Animations
+   GPU-composited (transform + opacity only) for 60fps fluidity
+   ========================================================= */
+@keyframes m3Enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes m3SlideFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes m3SlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-22px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes m3PillExpand {
+  from {
+    opacity: 0.35;
+    transform: scaleX(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes m3IconBounce {
+  0% {
+    transform: scale(0.82);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes m3CheckPop {
+  0% {
+    transform: scale(0.65);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes m3NumPop {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.88) translate3d(0, 3px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes m3QuoteIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes m3ToastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, 16px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes m3Expand {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-enter-forward {
+  animation: m3SlideFromRight 320ms var(--m3-emphasized) both;
+}
+
+.tab-enter-back {
+  animation: m3SlideFromLeft 320ms var(--m3-emphasized) both;
+}
+
+.animate-view > * {
+  animation: m3Enter 380ms var(--m3-emphasized) both;
+}
+
+.animate-view > *:nth-child(2) {
+  animation-delay: 28ms;
+}
+
+.animate-view > *:nth-child(3) {
+  animation-delay: 56ms;
+}
+
+.animate-view > *:nth-child(4) {
+  animation-delay: 84ms;
+}
+
+.animate-view > *:nth-child(5) {
+  animation-delay: 112ms;
+}
+
+.animate-view > *:nth-child(n + 6) {
+  animation-delay: 140ms;
+}
+
+.m3-nav-pill {
+  animation: m3PillExpand 300ms var(--m3-emphasized) both;
+}
+
+.m3-icon-pop {
+  animation: m3IconBounce 340ms var(--m3-emphasized) both;
+}
+
+.m3-check-pop {
+  animation: m3CheckPop 320ms var(--m3-emphasized) both;
+}
+
+.m3-num-pop {
+  animation: m3NumPop 260ms var(--m3-emphasized) both;
+}
+
+.m3-quote-in {
+  animation: m3QuoteIn 300ms var(--m3-emphasized) both;
+}
+
+.m3-toast {
+  animation: m3ToastIn 300ms var(--m3-emphasized) both;
+}
+
+.m3-expand {
+  animation: m3Expand 260ms var(--m3-emphasized) both;
+}
+
+/* Smooth sliding segmented indicator */
+.m3-seg-thumb {
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.25, 1);
+  will-change: transform;
+}
+
+@keyframes m3SheetUp {
+  from {
+    opacity: 0.7;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes m3FadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.m3-sheet {
+  animation: m3SheetUp 360ms var(--m3-emphasized) both;
+}
+
+.m3-scrim {
+  animation: m3FadeIn 220ms var(--m3-standard) both;
+}
+
+.fab-elevation {
+  box-shadow: 0 3px 10px rgba(26, 115, 232, 0.28), 0 1px 3px rgba(0, 0, 0, 0.14);
+  transition: transform 200ms var(--m3-emphasized), box-shadow 200ms var(--m3-standard);
+}
+
+.fab-elevation:hover {
+  transform: translate3d(0, -2px, 0) scale(1.03);
+  box-shadow: 0 6px 16px rgba(26, 115, 232, 0.34), 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.fab-elevation:active {
+  transform: translate3d(0, 0, 0) scale(0.94);
+}
+
+/* Safe areas + generous breathing room */
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 20px);
+}
+
+.safe-bottom-scroll {
+  padding-bottom: calc(max(env(safe-area-inset-bottom), 14px) + 148px);
+}
+
+.safe-bottom-dock {
+  padding-bottom: max(env(safe-area-inset-bottom), 10px);
+}
+
+/* Hide native number input up/down spinner arrows */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Material 3 Slider */
+input[type='range'].paper-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--ring-track);
+  outline: none;
+}
+
+input[type='range'].paper-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 160ms var(--m3-emphasized);
+}
+
+input[type='range'].paper-slider::-webkit-slider-thumb:active {
+  transform: scale(1.18);
+}
+
+input[type='range'].paper-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--surface-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Classical painting backdrop softly blended behind Today's quote */
+.art-banner-img {
+  opacity: 0.22;
+  filter: saturate(0.88) contrast(1.02);
+  transition: opacity 420ms var(--m3-standard), transform 700ms var(--m3-emphasized);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 62%, rgba(0, 0, 0, 0) 100%);
+}
+
+html.dark .art-banner-img {
+  opacity: 0.28;
+  filter: saturate(0.95) brightness(0.82) contrast(1.06);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 58%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 58%, rgba(0, 0, 0, 0) 100%);
+}
+
+@keyframes artReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.art-reveal {
+  animation: artReveal 650ms var(--m3-emphasized) both;
+}
+
+/* Circular radial spread animation for Light <-> Dark theme switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  will-change: clip-path;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Freeze element CSS transitions strictly while capturing the View Transition snapshot
+   so cards/buttons never stall halfway between colors */
+html.theme-snapshotting *,
+html.theme-snapshotting *::before,
+html.theme-snapshotting *::after {
+  transition: none !important;
+}
+
+/* Fallback smooth color blend when View Transitions API is unavailable */
+html.theme-fallback-fade,
+html.theme-fallback-fade *,
+html.theme-fallback-fade *::before,
+html.theme-fallback-fade *::after {
+  transition: background-color 320ms var(--m3-standard), color 320ms var(--m3-standard),
+    border-color 320ms var(--m3-standard) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-enter-forward,
+  .tab-enter-back,
+  .animate-view > *,
+  .m3-nav-pill,
+  .m3-icon-pop,
+  .m3-check-pop,
+  .m3-num-pop,
+  .m3-quote-in,
+  .m3-toast,
+  .m3-expand,
+  .m3-sheet,
+  .m3-scrim,
+  .art-reveal {
+    animation: none !important;
+  }
+  .m3-seg-thumb {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#ffffff" />
+  <circle cx="256" cy="256" r="144" fill="none" stroke="#f1f3f4" stroke-width="52" />
+  <!-- 4-color Google-inspired rounded cadence ring -->
+  <path
+    d="M256 112 A144 144 0 0 1 400 256"
+    fill="none"
+    stroke="#ea4335"
+    stroke-width="52"
+    stroke-linecap="round"
+  />
+  <path
+    d="M400 256 A144 144 0 0 1 256 400"
+    fill="none"
+    stroke="#34a853"
+    stroke-width="52"
+    stroke-linecap="round"
+  />
+  <path
+    d="M256 400 A144 144 0 0 1 112 256"
+    fill="none"
+    stroke="#fbbc04"
+    stroke-width="52"
+    stroke-linecap="round"
+  />
+  <path
+    d="M112 256 A144 144 0 0 1 256 112"
+    fill="none"
+    stroke="#4285f4"
+    stroke-width="52"
+    stroke-linecap="round"
+  />
+  <circle cx="256" cy="256" r="40" fill="#4285f4" />
+</svg>
